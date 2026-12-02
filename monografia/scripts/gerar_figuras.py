@@ -21,6 +21,8 @@ Gera tambem, com os dados corrigidos da v4:
     models/regression_v4/data_drift_psi_v4.csv;
   - figuras/resultados/fig_variantes.png, fig_walkforward.png e fig_f1_por_classe.png, a partir
     dos relatorios 46, 47 e 54 em data/model_ready_v4/;
+  - figuras/resultados/fig_v3_blindness_comparison.png (Apendice, pipeline v3), a partir de
+    data/model_ready_v3/28_blindness_v3_report.json;
   - figuras/resultados/fig_baselines_v4.png e fig_shap_realista.png, a partir dos relatorios
     57, 58 e 59 (lidos do working tree ou, se ausentes, de origin/main).
 
@@ -287,6 +289,37 @@ def fig_f1_por_classe(rel54):
     plt.close(fig)
 
 
+def fig_blindness_v3(rel28):
+    """R2_log com e sem clima nos cenarios de atraso na notificacao, pipeline v3 (script 28)."""
+    cenarios = [("Full (referência)", "Completo"), ("Blind-4w", "Atraso de\n4 semanas"),
+                ("Blind-8w", "Atraso de\n8 semanas"), ("INMET-only", "Só clima")]
+    sem = [rel28["cenarios"][k]["sem_inmet"]["R2_log"] for k, _ in cenarios]
+    com = [rel28["cenarios"][k]["com_inmet"]["R2_log"] for k, _ in cenarios]
+    x = np.arange(len(cenarios))
+    with plt.rc_context({"font.size": 11}):
+        fig, ax = plt.subplots(figsize=(6.4, 3.8))
+        b1 = ax.bar(x - 0.19, sem, 0.38, color="#9ecae1", label="Sem clima")
+        b2 = ax.bar(x + 0.19, com, 0.38, color="#1f77b4", label="Com clima")
+        for barras in (b1, b2):
+            for b in barras:
+                v = b.get_height()
+                ax.text(b.get_x() + b.get_width() / 2, v + (0.02 if v >= 0 else -0.02),
+                        f"{v:.3f}".replace(".", ",").replace("-", "−"), ha="center",
+                        va="bottom" if v >= 0 else "top", fontsize=10)
+        ax.axhline(0, color="#444444", linewidth=0.8)
+        ax.set_xticks(x, [r for _, r in cenarios], fontsize=10.5)
+        ax.set_ylabel("$R^2_{\\log}$ no teste", fontsize=11)
+        ax.set_ylim(-0.12, 1.05)
+        ax.yaxis.set_major_formatter(MENOS)
+        ax.tick_params(axis="y", labelsize=10.5)
+        ax.grid(axis="y", alpha=0.3)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, fontsize=10.5, frameon=False)
+        fig.tight_layout()
+        fig.savefig(FIG_DIR / "fig_v3_blindness_comparison.png", dpi=300)
+    plt.close(fig)
+
+
 BASELINES_V4 = [
     ("Persistência", "persistencia"),
     ("Média móvel\n(4 semanas)", "media_movel_4"),
@@ -405,6 +438,8 @@ def main():
     rel57, rel58 = rel_main("57_avaliacao_modelos_salvos_v4_report.json"), rel_main("58_vazamento_temporal_report.json")
     fig_baselines_v4(rel57, rel58, rel_main("59_baselines_avancados_report.json"))
     fig_shap_realista(rel58)
+    fig_blindness_v3(json.loads((mp / "data" / "model_ready_v3" / "28_blindness_v3_report.json")
+                                .read_text(encoding="utf-8")))
     if args.so_novas:
         return
 
