@@ -1,49 +1,14 @@
-\chapter{Sistema de Previsão e Alerta}
-\label{cap:sistema}
+\chapter{Disponibilização dos Resultados}
+\label{ap:sistema}
 
-Os resultados da pipeline mesorregional foram disponibilizados por meio de quatro componentes, descritos neste capítulo: um painel interativo em Streamlit, uma pipeline automatizada de atualização, a publicação dos dados em repositório aberto e notebooks reprodutíveis. A API REST desenvolvida com FastAPI~\cite{fastapi2024} na primeira etapa do trabalho serve apenas o modelo municipal anterior às correções de dados. Ela não foi adaptada ao modelo mesorregional e, por isso, não integra o sistema descrito neste capítulo.
+Este apêndice descreve como os resultados foram disponibilizados: um painel interativo, a atualização automatizada dos dados e a publicação dos dados, dos modelos e dos notebooks. Seguindo a recomendação da banca do TCC~1 de priorizar o desempenho preditivo, esses componentes não são objeto de avaliação deste trabalho: não foram avaliados a usabilidade junto a usuários, a utilidade dos alertas para as equipes de vigilância nem o desempenho da aplicação. A API REST desenvolvida com FastAPI~\cite{fastapi2024} na primeira etapa serve apenas o modelo municipal anterior às correções de dados e não foi adaptada ao modelo mesorregional.
 
-\section{Dashboard DengueCast v4}
+\section{Painel Interativo}
 
-O painel principal do projeto é uma aplicação Streamlit \cite{streamlit2024} hospedada no Streamlit Community Cloud\footnote{Disponível em \url{https://modelo-previsao-ffqc3ugltpbxxeaa4mygvw.streamlit.app}.}. A interface permite:
+O painel é uma aplicação Streamlit~\cite{streamlit2024} hospedada no Streamlit Community Cloud\footnote{Disponível em \url{https://modelo-previsao-ffqc3ugltpbxxeaa4mygvw.streamlit.app}.}. Ele permite filtrar por UF e intervalo de anos, visualizar a série observada e prevista de notificações por mesorregião, consultar um mapa com as quatro faixas de risco, inspecionar a importância das variáveis pelo SHAP e explorar os dados e as métricas.
 
-\begin{itemize}
-    \item Filtrar por UF e intervalo de anos;
-    \item Visualizar a série temporal observada e prevista de notificações por mesorregião;
-    \item Consultar o mapa de alertas com classificação em quatro faixas de risco (o painel rotula o nível muito alto como ``Surto'');
-    \item Inspecionar a importância das variáveis pelo SHAP;
-    \item Explorar os dados brutos e as métricas do modelo.
-\end{itemize}
+\textbf{O painel não serve o modelo realista avaliado no Capítulo~\ref{cap:resultados}.} As previsões exibidas vêm do modelo completo, com 266 atributos, que inclui os 61 atributos que dependem do encerramento da ficha de notificação (Seção~\ref{sec:atributos}); por padrão, é exibida a variante~B com clima enriquecido, e as variantes~A e~C podem ser selecionadas. As faixas de risco vêm do classificador dedicado, também com 266 atributos, e não dos alertas derivados da regressão realista, que tiveram melhor desempenho (Seção~\ref{sec:res_classificacao}). O painel rotula o nível de risco muito alto como ``Surto'', termo que não corresponde à definição epidemiológica de surto (Seção~\ref{sec:classes_risco}). A atualização do painel para o modelo realista e para os alertas derivados da regressão é indicada como trabalho futuro.
 
-O dashboard utiliza os modelos da v4 e os dados versionados no repositório MODELO-PREVISAO \cite{modeloprevisao2026} para gerar previsões e alertas. A previsão do número de notificações em $t+4$ vem do modelo de regressão; a faixa de risco e a probabilidade de cada faixa vêm do classificador do nível de risco.
+\section{Atualização e Publicação}
 
-\subsection{Diferença em relação aos alertas recomendados}
-
-O painel não reflete integralmente as conclusões do Capítulo~\ref{cap:resultados}. Ele exibe as faixas de risco do classificador, calculadas com os modelos de 266 atributos, enquanto a Seção~\ref{sec:res_classificacao} mostra que os alertas obtidos aplicando os limiares de risco à previsão da regressão realista superam tanto o classificador quanto a persistência. A substituição do classificador por esses alertas, com o conjunto realista de atributos, é indicada como trabalho futuro.
-
-\subsection{Escopo da verificação}
-
-O painel foi desenvolvido como meio de disponibilização dos resultados, e não como objeto de avaliação deste trabalho. Não foram avaliados a usabilidade junto a usuários, a utilidade dos alertas para as equipes de vigilância epidemiológica nem o desempenho da aplicação (tempo de resposta e comportamento sob carga).
-
-\section{Pipeline Automatizado}
-
-A atualização dos dados é realizada por um workflow do GitHub Actions configurado no repositório MODELO-PREVISAO \cite{modeloprevisao2026}. O fluxo opera em dois modos:
-
-\begin{itemize}
-    \item \textbf{Atualização semanal (cron):} às segundas-feiras às 03h (horário de Brasília), o workflow busca os dados mais recentes do SINAN e carrega os ZIPs brutos no HuggingFace, sem executar a pipeline de treino;
-    \item \textbf{Re-execução completa (manual):} via \texttt{workflow\_dispatch}, é possível disparar a execução da pipeline v4 completa (Apêndice~\ref{ap:scripts}), com criação de swap de 8~GB para caber no runner gratuito de 7~GB de RAM.
-\end{itemize}
-
-\section{Publicação de Dados}
-
-Todos os artefatos do projeto --- dados brutos, dados processados (bronze, silver e gold do SINAN e do INMET), datasets de treino e teste, modelos treinados, relatórios JSON e figuras --- estão publicados no HuggingFace Datasets\footnote{Disponível em \url{https://huggingface.co/datasets/pedrolucassantanaf/dengue-tcc2-data}.}, totalizando aproximadamente 4.400~arquivos e 4~GB. A publicação permite a reprodução completa dos experimentos sem acesso aos servidores originais.
-
-\section{Notebooks Reprodutíveis}
-
-Três notebooks públicos no Kaggle\footnote{Disponíveis em \url{https://www.kaggle.com/pedrolucassantana}.} documentam a exploração dos dados, o treino do modelo e a análise dos resultados:
-
-\begin{enumerate}
-    \item \textbf{Exploração:} estatísticas descritivas, cobertura do INMET, distribuição das notificações;
-    \item \textbf{Treino:} reprodução do treino XGBoost com os mesmos hiperparâmetros de \texttt{config/recorte.json};
-    \item \textbf{Resultados:} tabelas e figuras comparativas entre variantes e baselines.
-\end{enumerate}
+Um workflow do GitHub Actions no repositório MODELO-PREVISAO~\cite{modeloprevisao2026} busca semanalmente os dados mais recentes do SINAN e os carrega no HuggingFace, sem retreinar o modelo; a execução completa da pipeline v4 (Apêndice~\ref{ap:scripts}) pode ser disparada manualmente. Todos os artefatos do projeto, como dados brutos e processados, conjuntos de treino e teste, modelos, relatórios e figuras, estão publicados no HuggingFace Datasets\footnote{Disponível em \url{https://huggingface.co/datasets/pedrolucassantanaf/dengue-tcc2-data}.}, com cerca de 4.400~arquivos e 4~GB, e três notebooks públicos no Kaggle\footnote{Disponíveis em \url{https://www.kaggle.com/pedrolucassantana}.} reproduzem a exploração dos dados, o treino e a análise dos resultados.

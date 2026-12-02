@@ -19,14 +19,14 @@ A precipitação cria ambientes propícios para a reprodução do mosquito ao ge
 
 A existência de defasagens temporais (lags) entre variações climáticas e casos de dengue, discutida em detalhe na Seção~\ref{sec:defasagens}, é um dos aspectos centrais na modelagem preditiva, com estudos identificando lags ótimos entre 2 e 12~semanas~\cite{analysis_climate_factors_dengue,health_impact_dengue_precipitation_sp}.
 
-A Figura \ref{fig:dengue_clima_goiania} exemplifica essa complexa interação entre variáveis climáticas e incidência de dengue, apresentando dados da cidade de Goiânia que ilustram como picos de casos frequentemente coincidem com padrões sazonais específicos de temperatura e precipitação \cite{basedosdados2024dengue}, evidenciando a importância de considerar múltiplas variáveis climáticas simultaneamente em modelos preditivos.
+A Figura~\ref{fig:dengue_clima_campinas} exemplifica essa interação com as séries mensais de Campinas (SP) entre 2013 e 2022: a incidência de dengue acompanha o ciclo anual da temperatura e da precipitação. Nesse estudo, Geraldini, Johansen e Justus~\cite{geraldini2024influence} estimaram que o aumento de 1~$^\circ$C na temperatura média pode elevar a incidência em até 40\% em dois meses, enquanto a precipitação não teve efeito significativo, o que reforça a importância de considerar várias variáveis climáticas e as suas defasagens em modelos preditivos.
 
 \begin{figure}[htb]
     \centering
-    \includegraphics[width=\textwidth]{figuras/dengue_clima_goiania_bd.png}
-    \caption{Notificações mensais de dengue em Goiânia de 2020 a 2024 (barras verdes), com a temperatura média mensal (linha vermelha, painel superior) e a precipitação total mensal (linha azul, painel inferior). Os picos de notificação ocorrem no primeiro semestre, depois do início da estação chuvosa e nos meses mais quentes; a figura é ilustrativa e não controla outros fatores}
-    \label{fig:dengue_clima_goiania}
-    \fonte{Monteiro e Caruso~\cite{basedosdados2024dengue}, com dados do SINAN e do INMET.}
+    \includegraphics[width=\textwidth]{figuras/dengue_clima_campinas_geraldini2024.jpg}
+    \caption{Séries mensais de Campinas (SP), de 2013 a 2022, em escala logarítmica: casos de dengue (mais um) por 100 mil habitantes (painel superior), temperatura média (painel do meio) e precipitação (painel inferior). Os picos de incidência acompanham o ciclo anual da temperatura e da chuva}
+    \label{fig:dengue_clima_campinas}
+    \fonte{Geraldini, Johansen e Justus~\cite{geraldini2024influence}, Figura~1, publicada sob licença Creative Commons Attribution.}
 \end{figure}
 
 \section{Abordagens de Modelagem para Previsão de Dengue}
