@@ -13,7 +13,7 @@ O Distrito Federal (DF), ponto de partida desta pesquisa, apresenta característ
 
 O levantamento realizado na primeira etapa deste trabalho (TCC~1), a partir das bases do SINAN e do INMET~\cite{sinan2025, inmet2025}, mostrou que o ano de 2024 caracterizou-se por uma epidemia sem precedentes históricos recentes no Distrito Federal. Na base deste trabalho, que conta as notificações por município de residência e semana de notificação, o DF registrou cerca de 277~mil notificações naquele ano; o levantamento do TCC~1, feito sobre outro recorte da base, havia chegado a cerca de 313~mil.
 
-Este trabalho busca transicionar a vigilância epidemiológica de uma abordagem \textbf{reativa} para uma abordagem \textbf{preditiva}: os métodos tradicionais operam com base em notificações clínicas que são naturalmente defasadas em relação à transmissão, e existe um intervalo de várias semanas entre eventos ambientais favoráveis à proliferação do vetor e o aparecimento dos casos nos sistemas de notificação. Antecipar o \textit{momento} de um surto, ainda que não a sua magnitude exata, permite a preparação de unidades de saúde, a intensificação do controle vetorial e a alocação de recursos antes que a demanda se materialize.
+Este trabalho busca transicionar a vigilância epidemiológica de uma abordagem \textbf{reativa} para uma abordagem \textbf{preditiva}: os métodos tradicionais operam com base em notificações clínicas que são naturalmente defasadas em relação à transmissão, e existe um intervalo de várias semanas entre eventos ambientais favoráveis à proliferação do vetor e o aparecimento dos casos nos sistemas de notificação. Antecipar o \textit{momento} do pico de uma temporada, ainda que não a sua magnitude exata, permite a preparação de unidades de saúde, a intensificação do controle vetorial e a alocação de recursos antes que a demanda se materialize.
 
 \subsection{Do que se trata o assunto abordado?}
 
@@ -21,20 +21,20 @@ A dengue é uma arbovirose causada por um vírus de RNA do gênero \textit{Flavi
 
 \begin{figure}[htb]
 	\centering
-	\includegraphics[width=0.8\textwidth]{figuras/Mosquito da Dengue.jpg}
-	\caption{\textit{Aedes aegypti}, principal vetor da dengue em áreas urbanas}
+	\includegraphics[width=0.6\textwidth]{figuras/Aedes_aegypti_CDC_Gathany.jpg}
+	\caption{Fêmea de \textit{Aedes aegypti}, principal vetor da dengue em áreas urbanas, durante o repasto sanguíneo}
 	\label{fig:aedes_aegypti}
-	\fonte{Ministério da Saúde, 2022.}
+	\fonte{Foto de James Gathany, Centers for Disease Control and Prevention~\cite{cdc_phil7633}.}
 \end{figure}
 
-A maioria das infecções é assintomática ou leve, o que contribui para a subnotificação; os casos sintomáticos costumam apresentar febre alta, mialgia intensa e cefaleia. Uma parcela menor evolui para dengue grave, com extravasamento plasmático, hemorragias e disfunção orgânica, podendo levar à hospitalização e ao óbito, risco que é maior em uma segunda infecção por sorotipo diferente~\cite{who2025dengue}. A Figura~\ref{fig:dengue_incidencia_obitos} mostra a evolução da incidência e da mortalidade por dengue no Brasil.
+A maioria das infecções é assintomática ou leve, o que contribui para a subnotificação; os casos sintomáticos costumam apresentar febre alta, mialgia intensa e cefaleia. Uma parcela menor evolui para dengue grave, com extravasamento plasmático, hemorragias e disfunção orgânica, podendo levar à hospitalização e ao óbito, risco que é maior em uma segunda infecção por sorotipo diferente~\cite{who2025dengue}. A Figura~\ref{fig:dengue_incidencia_obitos} mostra a incidência e os óbitos por dengue em cada Unidade da Federação nas primeiras semanas de 2025.
 
 \begin{figure}[htb]
 	\centering
-	\includegraphics[width=0.6\textwidth]{figuras/Dengue Incidencia e Obitos Jan 2025.png}
-	\caption{Incidência e óbitos por dengue no Brasil (janeiro de 2025)}
+	\includegraphics[width=0.8\textwidth]{figuras/dengue_incidencia_obitos_se01_04_2025.png}
+	\caption{Coeficiente de incidência de dengue (casos por 100 mil habitantes, nas cores) e óbitos confirmados e em investigação (nos círculos, com área proporcional ao número de óbitos), por Unidade da Federação, nas semanas epidemiológicas 1 a 4 de 2025}
 	\label{fig:dengue_incidencia_obitos}
-	\fonte{SINAN, IBGE, 2025.}
+	\fonte{Ministério da Saúde~\cite{ms_informe01_2025}, com dados do SINAN e do IBGE.}
 \end{figure}
 
 O impacto transcende a esfera clínica. Durante epidemias de grande magnitude, como a de 2024, o SUS enfrenta sobrecarga hospitalar que compromete o atendimento de outras emergências, o absenteísmo laboral e escolar atinge níveis críticos, e populações em áreas com infraestrutura sanitária precária --- onde a falta de abastecimento regular de água leva ao armazenamento doméstico em recipientes que se tornam criadouros --- são desproporcionalmente afetadas~\cite{bhatt2013global}.
@@ -59,7 +59,7 @@ Considerando o cenário epidemiológico nacional, o potencial das variáveis cli
 
 A questão central desdobra-se em cinco subquestões, respondidas no Capítulo~\ref{cap:resultados}:
 \begin{enumerate}[label=(\roman*)]
-    \item qual o desempenho do modelo frente aos previsores de referência, tanto no momento dos surtos quanto na sua magnitude, em anos típicos e no evento extremo de 2024;
+    \item qual o desempenho do modelo frente aos previsores de referência, tanto no momento dos picos quanto na sua magnitude, em anos típicos e no evento extremo de 2024;
     \item qual o ganho de utilizar uma série longa de treino (22~anos) em vez de uma curta (4~anos);
     \item qual o ganho, estatisticamente testado, da inclusão das variáveis climáticas, inclusive quando os dados epidemiológicos recentes não estão disponíveis;
     \item se alertas de risco derivados da previsão numérica superam a persistência e um classificador treinado especificamente para essa tarefa;
@@ -98,7 +98,7 @@ As principais contribuições deste trabalho são:
     \item um pipeline nacional, reprodutível e versionado de integração SINAN--INMET em nível de mesorregião, com verificações que abortam a execução diante de inconsistências na série;
     \item a documentação de defeitos de dados que afetam análises baseadas nos arquivos públicos do INMET e do SINAN, com a medição do seu efeito, incluindo a constatação de que uma associação entre ``umidade'' e dengue observada em versões preliminares era um artefato de mapeamento;
     \item uma avaliação de nove combinações do XGBoost (três janelas temporais $\times$ três conjuntos de atributos) comparadas com baselines ingênuos, e não apenas entre si, separando o desempenho em anos típicos do desempenho no evento extremo de 2024 e medindo, além do erro, a capacidade de antecipar a semana do pico e o sentido da variação dos casos;
-    \item a quantificação do ganho da série longa (22~anos) sobre a curta (4~anos) e do ganho das variáveis climáticas, ambos estatisticamente significativos;
+    \item a quantificação do ganho da série longa (22~anos) sobre a curta (4~anos) e do ganho das variáveis climáticas, ambos consistentes nos testes aplicados ao período avaliado;
     \item a publicação aberta de todos os dados, modelos e notebooks em repositórios públicos (HuggingFace e Kaggle).
 \end{itemize}
 

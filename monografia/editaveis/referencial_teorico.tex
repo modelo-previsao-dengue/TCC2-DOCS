@@ -23,10 +23,10 @@ A Figura \ref{fig:dengue_clima_goiania} exemplifica essa complexa interação en
 
 \begin{figure}[htb]
     \centering
-    \includegraphics[width=0.6\textwidth]{figuras/Dengue e Clima Goiania.png}
-    \caption{Relação entre variáveis climáticas e casos de dengue em Goiânia.}
+    \includegraphics[width=\textwidth]{figuras/dengue_clima_goiania_bd.png}
+    \caption{Notificações mensais de dengue em Goiânia de 2020 a 2024 (barras verdes), com a temperatura média mensal (linha vermelha, painel superior) e a precipitação total mensal (linha azul, painel inferior). Os picos de notificação ocorrem no primeiro semestre, depois do início da estação chuvosa e nos meses mais quentes; a figura é ilustrativa e não controla outros fatores}
     \label{fig:dengue_clima_goiania}
-    \fonte{\cite{basedosdados2024dengue}}
+    \fonte{Monteiro e Caruso~\cite{basedosdados2024dengue}, com dados do SINAN e do INMET.}
 \end{figure}
 
 \section{Abordagens de Modelagem para Previsão de Dengue}
@@ -96,9 +96,10 @@ Os efeitos climáticos sobre a incidência não são imediatos: eles percorrem u
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=0.95\textwidth]{figuras/DiagramaReferialTeorico_DefasagensTemporais.png}
-    \caption{Defasagens temporais entre variáveis climáticas e casos de dengue}
+    \includegraphics[width=\textwidth]{figuras/fig_defasagens_temporais.png}
+    \caption{Esquema conceitual das defasagens entre um evento climático e o aumento das notificações de dengue. As barras indicam a duração aproximada de cada etapa da cadeia de transmissão, e a curva ilustra o aumento dos casos notificados nas semanas seguintes ao evento. As setas abaixo do eixo marcam as janelas de 2 a 4 e de 4 a 8 semanas usadas nas defasagens e médias móveis dos atributos. As durações variam com a temperatura e são aproximadas}
     \label{fig:defasagens_temporais}
+    \fonte{Durações baseadas em~\cite{analysis_climate_factors_dengue,health_impact_dengue_precipitation_sp}.}
 \end{figure}
 
 Apesar da evidência consolidada sobre a associação clima--dengue~\cite{the_occurrence_dengue_weather_brazil}, permanecem lacunas que este trabalho busca endereçar: a comparação dos modelos de aprendizado de máquina com previsores ingênuos avaliados nos mesmos dados, sem a qual o ganho do modelo não pode ser distinguido da simples autocorrelação da série; a avaliação em escala nacional, cobrindo a heterogeneidade regional em um único protocolo; a quantificação do ganho marginal do clima quando a própria série de casos já está disponível como preditor; e a atenção à qualidade dos dados públicos de entrada, cujos defeitos podem produzir associações espúrias.
