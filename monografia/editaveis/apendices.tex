@@ -110,7 +110,7 @@ Este apêndice apresenta os resultados obtidos com a pipeline anterior às corre
 
 \section{Efeito das Correções sobre os Resultados de Regressão}
 
-A Tabela~\ref{tab:antes_depois} compara a mesma pipeline executada antes e depois das correções, com o mesmo conjunto de teste. As correções melhoraram o desempenho de todas as variantes, e duas conclusões se inverteram. Primeiro, o clima passou a ajudar de forma significativa nos cenários de atraso na notificação, nos quais antes a diferença era negativa e não significativa. Segundo, a variável climática mais associada aos casos deixou de ser a ``umidade'', cujo limiar de 15,7\% era, na verdade, uma temperatura de ponto de orvalho em graus Celsius, e passou a ser a temperatura mínima, com limiar fisicamente plausível.
+A Tabela~\ref{tab:antes_depois} compara a mesma pipeline executada antes e depois das correções, com o mesmo conjunto de teste. As correções melhoraram o desempenho de todas as variantes, e duas conclusões se inverteram. Primeiro, o clima passou a ajudar, de forma consistente com os dados avaliados, nos cenários de atraso na notificação, nos quais antes a diferença era negativa e não distinguível de zero nos testes aplicados. Segundo, a variável climática mais associada aos casos deixou de ser a ``umidade'', cujo limiar de 15,7\% era, na verdade, uma temperatura de ponto de orvalho em graus Celsius, e passou a ser a temperatura mínima, com limiar fisicamente plausível.
 
 \begin{table}[htb]
 \centering
