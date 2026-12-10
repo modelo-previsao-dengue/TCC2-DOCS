@@ -125,7 +125,15 @@ Os 96 atributos do SINAN da semana~$t$ foram classificados quanto à sua disponi
 \section{Variável Alvo e Classes de Risco}
 \label{sec:classes_risco}
 
-O alvo de regressão é a contagem de notificações da mesorregião na semana $t+4$. O modelo foi treinado sobre $\log(1+y)$, e as previsões foram revertidas por $e^{\hat{z}}-1$, limitadas a zero.
+O alvo de regressão é a contagem de notificações da mesorregião na semana $t+4$ (Figura~\ref{fig:horizonte}). O modelo foi treinado sobre $\log(1+y)$, e as previsões foram revertidas por $e^{\hat{z}}-1$, limitadas a zero.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/fig_horizonte_previsao.png}
+    \caption{Horizonte de previsão de quatro semanas. A previsão é emitida na semana $t$ (semana 9, no exemplo), com o histórico de notificações e de clima disponível até então, e refere-se à semana-alvo $t+4$ (semana 13)}
+    \label{fig:horizonte}
+    \fonte{Elaborado pelos autores, a partir de sugestão do Prof. Luciano.}
+\end{figure}
 
 Para a classificação, cada semana recebeu um de quatro níveis de risco (baixo, moderado, alto e muito alto), definidos pelos percentis 50, 75 e 90 das notificações em $t+4$ de cada mesorregião, calculados apenas no período de treino. Os mesmos limiares foram aplicados à validação e ao teste. No treino da série longa (variante~B), 51,9\% das mesorregião-semanas ficaram no nível baixo, 23,9\% no moderado, 14,4\% no alto e 9,8\% no muito alto. O nível muito alto é relativo ao histórico de cada mesorregião e não equivale a surto no sentido epidemiológico, que pressupõe a comparação com o canal endêmico (Seção~\ref{sec:ref_canal_endemico}).
 

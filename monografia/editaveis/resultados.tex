@@ -205,12 +205,12 @@ A curva de aprendizado mediu o efeito do tamanho do treino sobre o desempenho, v
 \section{Análise de Drift (PSI)}
 \label{sec:res_drift}
 
-O \textit{Population Stability Index} (PSI) foi calculado para as 20~variáveis mais importantes (por SHAP) entre cada ano do treino da variante~B e o período de teste (Figura~\ref{fig:v4_drift_psi}). O drift é substancial: das 440~combinações (20~variáveis $\times$ 22~anos), 185 apresentaram PSI alta ($> 0{,}25$), 73 moderada ($0{,}10$--$0{,}25$) e 182 baixa ($\leq 0{,}10$). O drift é mais intenso nos anos iniciais (2001--2006, PSI médio $> 1{,}9$) e diminui progressivamente até 2022 (PSI $= 0{,}05$), o que é esperado dado que o teste cobre 2024--2026. Esse resultado justifica a investigação de variantes com janela temporal mais curta (variante~A) ou com peso de recência (variante~C), embora a curva de aprendizado mostre que o ganho de dados adicionais supera a penalidade do drift.
+O \textit{Population Stability Index} (PSI) foi calculado para as 20~variáveis mais importantes (por SHAP) entre cada ano do treino da variante~B e o período de teste, tomado como referência (Figura~\ref{fig:v4_drift_psi}). As linhas tracejadas da figura marcam os limiares de mudança moderada (0,10) e relevante (0,25) da distribuição. O drift é substancial: das 440~combinações (20~variáveis $\times$ 22~anos), 185 apresentaram PSI alta ($> 0{,}25$), 73 moderada ($0{,}10$--$0{,}25$) e 182 baixa ($\leq 0{,}10$). O drift é mais intenso nos anos iniciais (2001--2006, PSI médio $> 1{,}9$) e diminui progressivamente até 2022 (PSI $= 0{,}05$), o que é esperado dado que o teste cobre 2024--2026. Esse resultado justifica a investigação de variantes com janela temporal mais curta (variante~A) ou com peso de recência (variante~C), embora a curva de aprendizado mostre que o ganho de dados adicionais supera a penalidade do drift.
 
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/resultados/fig_psi_por_ano.png}
-    \caption{PSI médio das 20~variáveis mais importantes, por ano do treino da variante~B, tomando o período de teste como referência. As linhas tracejadas marcam os limiares de mudança moderada (0,10) e relevante (0,25) da distribuição}
+    \caption{PSI médio das 20~variáveis mais importantes da variante~B. Os anos mais recentes do treinamento são mais representativos das condições observadas no período de teste. Ainda assim, a série longa apresentou melhor desempenho preditivo que a curta (Figura~\ref{fig:v4_learning_curve}). Isso sugere que os anos mais antigos, embora menos semelhantes ao período de teste, ainda forneceram informação útil à previsão}
     \label{fig:v4_drift_psi}
     \fonte{Dados do SINAN (DATASUS) e do INMET, 2000--2026.}
 \end{figure}
@@ -270,7 +270,7 @@ Diferentemente dos cenários anteriores, que incluíam atributos com vazamento t
 \section{Classificação em Quatro Faixas de Risco}
 \label{sec:res_classificacao}
 
-A Tabela~\ref{tab:v4_classificacao} e a Figura~\ref{fig:v4_cls_f1} apresentam a classificação em quatro faixas de risco para as três variantes. A variante~B obteve o melhor F1~macro ($0{,}585$), praticamente empatada com a~C ($0{,}583$); a variante~A ficou abaixo ($0{,}501$). As classes intermediárias (moderado e alto) permaneceram difíceis, com F1 entre $0{,}26$ e $0{,}48$.
+A Tabela~\ref{tab:v4_classificacao} e a Figura~\ref{fig:v4_cls_f1} apresentam a classificação em quatro faixas de risco para as três variantes. A variante~B obteve o melhor F1~macro ($0{,}585$), praticamente empatada com a~C ($0{,}583$); a variante~A ficou abaixo ($0{,}501$). As classes intermediárias (moderado e alto) permaneceram difíceis, com F1 entre $0{,}26$ e $0{,}48$. A figura mostra o F1 de cada nível para as variantes A, B e C, com clima enriquecido e o conjunto completo de 266 atributos (teto com atributos consolidados).
 
 A Tabela~\ref{tab:cls_baselines} compara o classificador dedicado com os alertas obtidos aplicando os mesmos limiares de risco às previsões da regressão e dos previsores de referência. A regressão realista com limiares (F1~macro $=0{,}722$) superou a persistência ($0{,}650$), a climatologia ($0{,}385$) e o próprio classificador XGBoost da variante~B ($0{,}456$), o que é consistente com derivar os alertas da previsão numérica ser melhor do que treinar um classificador dedicado, nos dados avaliados. Todos os métodos dessa tabela usam o conjunto realista (203 atributos). O classificador da variante~B da Tabela~\ref{tab:v4_classificacao} ($0{,}585$) usa o conjunto completo (266 atributos, incluindo os que dependem do encerramento da ficha); com o conjunto realista, o F1~macro cai para $0{,}456$, o que mostra o peso desses atributos na classificação. Sem o ano de 2026, os resultados da regressão realista chegam a F1~macro $=0{,}732$.
 
@@ -316,7 +316,7 @@ C & INMET enriq.  & 0,583 & 0,836 & 0,606 & \textbf{0,739} \\ \hline
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/resultados/fig_f1_por_classe.png}
-    \caption{F1 do classificador por nível de risco nas variantes A, B e C, com clima enriquecido}
+    \caption{Escore F1 do classificador por nível de risco. O modelo distingue melhor os extremos da escala e tem maior dificuldade nos níveis moderado e alto. Para a vigilância, isso indica que reconhecer uma situação de risco muito alto é mais fácil do que distinguir os níveis intermediários que podem orientar uma intensificação gradual das ações. Essa limitação persiste mesmo com 22 anos de treinamento}
     \label{fig:v4_cls_f1}
     \fonte{Dados do SINAN (DATASUS) e do INMET, 2000--2026.}
 \end{figure}
