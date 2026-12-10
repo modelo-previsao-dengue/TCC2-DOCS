@@ -6,7 +6,7 @@ Este capítulo apresenta os resultados obtidos sobre o conjunto de teste (2024 a
 \section{Base de Modelagem e Efeito das Correções de Dados}
 \label{sec:res_dados}
 
-A base integrada reúne 188.512 mesorregião-semanas, de 2000 a 2026, com cobertura climática global de 72,1\%. A cobertura variou substancialmente entre os anos (Figura~\ref{fig:cobertura_inmet}): nos primeiros anos da rede automática do INMET, era inferior a 25\% (1,9\% em 2000, 5,7\% em 2001), crescendo com a expansão das estações até ultrapassar 80\% em 2008 (86,2\%) e atingir o máximo em 2017 e 2019 (97,9\% e 97,8\%). A cobertura caiu para 81,3\% em 2021 e para 83,8\% em 2026, ano ainda incompleto. Como o XGBoost trata valores ausentes nativamente, as semanas sem clima foram mantidas, e a comparação entre os modelos com e sem clima é feita sobre as mesmas linhas.
+A base integrada reúne 188.512 mesorregião-semanas, de 2000 a 2026, com cobertura climática global de 72,1\%. A cobertura variou substancialmente entre os anos (Figura~\ref{fig:cobertura_inmet}): nos primeiros anos da rede automática do INMET, era inferior a 25\% até 2004 (1,9\% em 2000, 5,7\% em 2001 e 23,7\% em 2004), crescendo com a expansão das estações (31,8\% em 2005, 41,6\% em 2006 e 68,1\% em 2007) até ultrapassar 80\% em 2008 (86,2\%) e atingir o máximo em 2017 e 2019 (97,9\% e 97,8\%). A cobertura caiu para 81,3\% em 2021 e para 83,8\% em 2026, ano ainda incompleto. Como o XGBoost trata valores ausentes nativamente, as semanas sem clima foram mantidas, e a comparação entre os modelos com e sem clima é feita sobre as mesmas linhas.
 
 \begin{figure}[htb]
     \centering
