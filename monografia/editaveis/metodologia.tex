@@ -130,7 +130,7 @@ O alvo de regressão é a contagem de notificações da mesorregião na semana $
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/fig_horizonte_previsao.png}
-    \caption{Horizonte de previsão de quatro semanas. A previsão é emitida na semana $t$ (semana 9, no exemplo), com o histórico de notificações e de clima disponível até então, e refere-se à semana-alvo $t+4$ (semana 13)}
+    \caption{Horizonte de previsão de quatro semanas. Cada ponto é uma semana epidemiológica. A previsão é emitida na semana~$t$ (semana~9, no exemplo), com o histórico de notificações e de clima já observado (no esquema, as semanas~1 a~8; o modelo usa defasagens de até 8~semanas, além dos valores da própria semana de emissão). As semanas~10 a~12 ainda não foram observadas na emissão (círculos vazios). A previsão refere-se à semana-alvo~$t+4$ (semana~13)}
     \label{fig:horizonte}
     \fonte{Elaborado pelos autores, a partir de sugestão do Prof. Luciano.}
 \end{figure}

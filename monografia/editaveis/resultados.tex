@@ -11,7 +11,7 @@ A base integrada reúne 188.512 mesorregião-semanas, de 2000 a 2026, com cobert
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/resultados/fig_cobertura_inmet.png}
-    \caption{Proporção de mesorregião-semanas com dados climáticos, por ano (2000--2026). As cores indicam a faixa de cobertura (abaixo de 50\%, de 50\% a 80\% e 80\% ou mais), e a linha tracejada marca o limiar de 80\%}
+    \caption{Cobertura climática do Instituto Nacional de Meteorologia (INMET) por ano, de 2000 a 2026: percentual das mesorregião-semanas da base integrada (137~mesorregiões) com dados climáticos disponíveis. As cores indicam a faixa de cobertura (abaixo de 50\%, de 50\% a 80\% e 80\% ou mais), e a linha tracejada marca o limiar de 80\%. A cobertura ultrapassa 80\% a partir de 2008; 2026 é um ano incompleto}
     \label{fig:cobertura_inmet}
     \fonte{Dados do INMET, 2000--2026.}
 \end{figure}
@@ -51,7 +51,7 @@ XGBoost realista, série longa & \textbf{0,889} & 0,395 & 250 & 2.078 \\ \hline
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/resultados/fig_baselines_v4.png}
-    \caption{$R^2$ no conjunto de teste, nas escalas logarítmica e original, dos previsores de referência e do XGBoost realista. A climatologia é a média histórica da mesorregião na mesma semana do ano, e o Ridge usa os mesmos atributos do XGBoost realista}
+    \caption{Coeficiente de determinação no conjunto de teste (2024 a 2026), na escala logarítmica ($R^2_{\log}$) e na escala original ($R^2$), de cinco previsores de referência e do XGBoost realista; os valores estão rotulados sobre as barras. A persistência repete o valor da semana~$t$, a média móvel usa as últimas 4~semanas, o sazonal repete o valor do ano anterior, a climatologia é a média histórica da mesorregião na mesma semana do ano, e o Ridge usa os mesmos atributos do XGBoost realista. O XGBoost tem o maior $R^2_{\log}$ ($0{,}889$), e o Ridge, o maior $R^2$ ($0{,}788$)}
     \label{fig:baselines}
     \fonte{Dados do SINAN (DATASUS) e do INMET, 2000--2026.}
 \end{figure}
@@ -101,7 +101,7 @@ A Figura~\ref{fig:serie_nacional} mostra o comportamento na série nacional, som
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/resultados/fig_serie_nacional_teste.png}
-    \caption{Notificações semanais observadas e previstas no conjunto de teste (soma das 137 mesorregiões)}
+    \caption{Notificações semanais de dengue no conjunto de teste (2024 a 2026), somadas nas 137~mesorregiões. A linha de valores observados mostra as notificações em $t+4$; a previsão a quatro semanas do XGBoost (série longa e clima enriquecido) e a persistência (valor da semana~$t$) aparecem como as outras duas linhas. O eixo horizontal indica a semana epidemiológica de referência~$t$. O modelo acompanha a subida e a queda da epidemia de 2024, mas o pico previsto fica abaixo do observado}
     \label{fig:serie_nacional}
     \fonte{Dados do SINAN (DATASUS) e do INMET, 2000--2026.}
 \end{figure}
@@ -171,7 +171,7 @@ A Figura~\ref{fig:v4_variante_comparison} visualiza o $R^2_{\log}$ das nove comb
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/resultados/fig_variantes.png}
-    \caption{$R^2_{\log}$ no teste das nove combinações (variante $\times$ conjunto de atributos). As barras verticais indicam o intervalo de confiança de 95\% por \textit{bootstrap}}
+    \caption{$R^2_{\log}$ no conjunto de teste (2024 a 2026) das nove combinações de variante de treino e conjunto de atributos (só SINAN, SINAN com INMET bruto e SINAN com INMET enriquecido). A: janela curta de 4~anos; B: série longa de 22~anos; C: série longa ponderada por recência. As barras verticais indicam o intervalo de confiança de 95\% por \textit{bootstrap}. O eixo vertical é truncado}
     \label{fig:v4_variante_comparison}
     \fonte{Dados do SINAN (DATASUS) e do INMET, 2000--2026.}
 \end{figure}
@@ -184,7 +184,7 @@ O \textit{walk-forward} expandido treinou 36~modelos (9~combinações $\times$ 4
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/resultados/fig_walkforward.png}
-    \caption{Validação \textit{walk-forward}: $R^2_{\log}$ por ano de teste e variante, com clima enriquecido. Cada ponto corresponde a um modelo treinado até o ano anterior; 2026 tem apenas 12~semanas}
+    \caption{Validação \textit{walk-forward}: coeficiente de determinação na escala logarítmica ($R^2_{\log}$, eixo vertical) em cada ano de teste (eixo horizontal), com clima enriquecido. Cada ponto é um modelo treinado com dados até o ano anterior ao teste, e as linhas comparam as variantes A (janela curta, 4~anos), B (série longa, 22~anos) e C (série longa ponderada). O ano de 2026 tem apenas 12~semanas. As variantes B e C superam a A nos primeiros anos, e as três ficam próximas em 2025 e 2026}
     \label{fig:v4_walkforward}
     \fonte{Dados do SINAN (DATASUS) e do INMET, 2000--2026.}
 \end{figure}
@@ -197,7 +197,7 @@ A curva de aprendizado mediu o efeito do tamanho do treino sobre o desempenho, v
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/resultados/fig_curva_aprendizado.png}
-    \caption{Curva de aprendizado: $R^2_{\log}$ no teste (2024--2026) em função do número de anos de treino. As janelas começam em 2019, 2017, 2012, 2007 e 2001, terminam em 2022 e usam a validação de 2023; o modelo usa o clima enriquecido}
+    \caption{Curva de aprendizado: $R^2_{\log}$ no conjunto de teste (2024 a 2026) em função do número de anos de treino (eixo horizontal: 4, 6, 11, 16 e 22~anos). As janelas começam em 2019, 2017, 2012, 2007 e 2001, terminam todas em 2022 e usam 2023 como validação; o modelo emprega o clima enriquecido. Cada ponto é um modelo, rotulado com seu $R^2_{\log}$, que cresce de $0{,}876$ (4~anos) para $0{,}889$ (22~anos). O eixo vertical é truncado}
     \label{fig:v4_learning_curve}
     \fonte{Dados do SINAN (DATASUS) e do INMET, 2000--2026.}
 \end{figure}
@@ -210,7 +210,7 @@ O \textit{Population Stability Index} (PSI) foi calculado para as 20~variáveis 
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/resultados/fig_psi_por_ano.png}
-    \caption{PSI médio das 20~variáveis mais importantes da variante~B. Os anos mais recentes do treinamento são mais representativos das condições observadas no período de teste. Ainda assim, a série longa apresentou melhor desempenho preditivo que a curta (Figura~\ref{fig:v4_learning_curve}). Isso sugere que os anos mais antigos, embora menos semelhantes ao período de teste, ainda forneceram informação útil à previsão}
+    \caption{\textit{Population Stability Index} (PSI) médio das 20~variáveis mais importantes (por SHAP) da variante~B, entre cada ano de treino (eixo horizontal, 2001 a 2022) e o período de teste (2024 a 2026), tomado como referência. As linhas tracejadas marcam os limiares de mudança moderada (0,10) e relevante (0,25) da distribuição. Os anos mais recentes do treinamento são mais representativos das condições observadas no período de teste. Ainda assim, a série longa apresentou melhor desempenho preditivo que a curta (Figura~\ref{fig:v4_learning_curve}). Isso sugere que os anos mais antigos, embora menos semelhantes ao período de teste, ainda forneceram informação útil à previsão}
     \label{fig:v4_drift_psi}
     \fonte{Dados do SINAN (DATASUS) e do INMET, 2000--2026.}
 \end{figure}
@@ -234,7 +234,7 @@ O tamanho reduzido do ganho do clima é coerente com o que a literatura descreve
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/resultados/fig_delta_serie_longa.png}
-    \caption{Variação do $R^2_{\log}$ com a série longa (variante~B $-$ variante~A, clima enriquecido) nas 137 mesorregiões, em ordem decrescente. Verde indica ganho e vermelho, perda. Os maiores ganhos ocorreram no Norte Amazonense (AM, $+0{,}22$), no Central Potiguar (RN, $+0{,}15$) e no Centro Goiano (GO, $+0{,}14$); as maiores perdas, no São Francisco Pernambucano (PE, $-0{,}09$), no Norte de Roraima (RR, $-0{,}08$) e no Agreste Sergipano (SE, $-0{,}05$)}
+    \caption{Variação do coeficiente de determinação na escala logarítmica com a série longa, $\Delta R^2_{\log} = R^2_{\log}$ da variante~B (série longa) $-$ $R^2_{\log}$ da variante~A (série curta), com clima enriquecido, no conjunto de teste (2024 a 2026). Cada barra é uma das 137~mesorregiões, ordenadas do maior ganho à maior perda; verde indica ganho (118) e vermelho, perda (19). Os maiores ganhos ocorreram no Norte Amazonense (AM, $+0{,}22$), no Central Potiguar (RN, $+0{,}15$) e no Centro Goiano (GO, $+0{,}14$); as maiores perdas, no São Francisco Pernambucano (PE, $-0{,}09$), no Norte de Roraima (RR, $-0{,}08$) e no Agreste Sergipano (SE, $-0{,}05$)}
     \label{fig:delta_meso}
     \fonte{Dados do SINAN (DATASUS) e do INMET, 2000--2026.}
 \end{figure}
@@ -316,7 +316,7 @@ C & INMET enriq.  & 0,583 & 0,836 & 0,606 & \textbf{0,739} \\ \hline
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/resultados/fig_f1_por_classe.png}
-    \caption{Escore F1 do classificador por nível de risco. O modelo distingue melhor os extremos da escala e tem maior dificuldade nos níveis moderado e alto. Para a vigilância, isso indica que reconhecer uma situação de risco muito alto é mais fácil do que distinguir os níveis intermediários que podem orientar uma intensificação gradual das ações. Essa limitação persiste mesmo com 22 anos de treinamento}
+    \caption{Escore F1 do classificador por nível de risco (eixo horizontal), no teste (2024 a 2026), nas variantes A (janela curta, 4~anos), B (série longa, 22~anos) e C (série longa ponderada), com clima enriquecido e o conjunto completo de 266~atributos (teto, com atributos consolidados). O modelo distingue melhor os extremos da escala e tem maior dificuldade nos níveis moderado e alto. Para a vigilância, isso indica que reconhecer uma situação de risco muito alto é mais fácil do que distinguir os níveis intermediários que podem orientar uma intensificação gradual das ações. Essa limitação persiste mesmo com 22 anos de treinamento}
     \label{fig:v4_cls_f1}
     \fonte{Dados do SINAN (DATASUS) e do INMET, 2000--2026.}
 \end{figure}
@@ -331,7 +331,7 @@ Os valores SHAP foram calculados para o modelo realista (sem vazamento temporal)
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/resultados/fig_shap_realista.png}
-    \caption{Valor SHAP absoluto médio das dez variáveis mais importantes no modelo completo (266~atributos) e no modelo realista (203~atributos), ambos com a série longa e o clima enriquecido. Em vermelho, os atributos que dependem da consolidação do SINAN e foram excluídos do modelo realista}
+    \caption{Valor absoluto médio de \textit{SHapley Additive exPlanations} (SHAP, eixo horizontal) das dez variáveis mais importantes em cada modelo. À esquerda, o modelo completo (266~atributos); à direita, o modelo realista (203~atributos), ambos com a série longa (variante~B) e o clima enriquecido. Em vermelho, os atributos que dependem da consolidação do SINAN e foram excluídos do modelo realista. Em ambos, o atributo mais importante é a contagem de notificações}
     \label{fig:v4_shap}
     \fonte{Dados do SINAN (DATASUS) e do INMET, 2000--2026.}
 \end{figure}
