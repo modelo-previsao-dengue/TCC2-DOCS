@@ -164,7 +164,7 @@ A análise SHAP da variante com clima enriquecido na v3 (Figura~\ref{fig:shap_v3
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/resultados/fig_v3_shap_beeswarm.png}
-    \caption{Gráfico \textit{beeswarm} dos valores SHAP (\textit{SHapley Additive exPlanations}) das 20~variáveis mais importantes do modelo com clima INMET enriquecido (pipeline v3). Cada ponto é uma observação; o eixo horizontal indica o impacto da variável na previsão (valores positivos elevam a previsão), e a cor indica o valor da variável, de baixo (azul) a alto (vermelho). As variáveis estão ordenadas da mais para a menos importante}
+    \caption{Gráfico \textit{beeswarm} dos valores SHAP das 20~variáveis mais importantes do modelo com clima INMET enriquecido (pipeline v3). Cada ponto é uma observação; o eixo horizontal indica o impacto da variável na previsão (valores positivos elevam a previsão), e a cor indica o valor da variável, de baixo (azul) a alto (vermelho). As variáveis estão ordenadas da mais para a menos importante}
     \label{fig:shap_v3}
     \fonte{Dados do SINAN (DATASUS) e do INMET, 2000--2026.}
     \nota{No título da figura, ``Modelo C'' é o rótulo da v3 para o modelo com INMET enriquecido.}
@@ -219,7 +219,7 @@ Só clima & $-$0,011 & 0,390 & +0,401 & $<0{,}001$ \\ \hline
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.9\textwidth]{figuras/resultados/fig_v3_blindness_comparison.png}
-    \caption{$R^2_{\log}$ no teste, sem clima e com clima, em quatro cenários da pipeline v3: modelo completo, atraso de 4~semanas e de 8~semanas nas notificações recentes, e só clima, sem atributos epidemiológicos. Os números sobre as barras são os valores de $R^2_{\log}$. Com a série epidemiológica disponível, o clima acrescenta pouco (de $0{,}004$ a $0{,}011$); sozinho, o clima chega a $0{,}390$, enquanto sem clima e sem série o modelo não tem capacidade preditiva ($-0{,}011$)}
+    \caption{$R^2_{\log}$ no teste, sem clima (barras claras) e com clima (barras escuras), em quatro cenários da pipeline v3: modelo completo, atraso de 4~semanas e de 8~semanas nas notificações recentes, e só clima, sem atributos epidemiológicos. Os números sobre as barras são os valores de $R^2_{\log}$. Com a série epidemiológica disponível, o clima acrescenta pouco (de $0{,}004$ a $0{,}011$); sozinho, o clima chega a $0{,}390$, enquanto sem clima e sem série o modelo não tem capacidade preditiva ($-0{,}011$)}
     \label{fig:blindness_v3}
     \fonte{Dados do SINAN (DATASUS) e do INMET, 2000--2026.}
 \end{figure}

@@ -130,9 +130,9 @@ O alvo de regressão é a contagem de notificações da mesorregião na semana $
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/fig_horizonte_previsao.png}
-    \caption{Horizonte de previsão de quatro semanas. Cada ponto é uma semana epidemiológica. A previsão é emitida na semana~$t$ (semana~9, no exemplo), com o histórico de notificações e de clima já observado (no esquema, as semanas~1 a~8; o modelo usa defasagens de até 8~semanas, além dos valores da própria semana de emissão). As semanas~10 a~12 ainda não foram observadas na emissão (círculos vazios). A previsão refere-se à semana-alvo~$t+4$ (semana~13)}
+    \caption{Horizonte de previsão de quatro semanas. Cada ponto é uma semana epidemiológica. A previsão é emitida na semana~$t$ (semana~9, no exemplo), com o histórico de notificações e de clima já observado (no esquema, as semanas~1 a~8; o modelo usa defasagens de até 8~semanas, além dos valores da própria semana de emissão). As semanas~1 a~9 já foram observadas (círculos cheios); as semanas~10 a~12 ainda não foram observadas na emissão (círculos vazios). A previsão refere-se à semana-alvo~$t+4$ (semana~13)}
     \label{fig:horizonte}
-    \fonte{Elaborado pelos autores, a partir de sugestão do Prof. Luciano.}
+    \fonte{Elaborado pelos autores.}
 \end{figure}
 
 Para a classificação, cada semana recebeu um de quatro níveis de risco (baixo, moderado, alto e muito alto), definidos pelos percentis 50, 75 e 90 das notificações em $t+4$ de cada mesorregião, calculados apenas no período de treino. Os mesmos limiares foram aplicados à validação e ao teste. No treino da série longa (variante~B), 51,9\% das mesorregião-semanas ficaram no nível baixo, 23,9\% no moderado, 14,4\% no alto e 9,8\% no muito alto. O nível muito alto é relativo ao histórico de cada mesorregião e não equivale a surto no sentido epidemiológico, que pressupõe a comparação com o canal endêmico (Seção~\ref{sec:ref_canal_endemico}).

@@ -24,7 +24,7 @@ A Figura~\ref{fig:dengue_clima_campinas} exemplifica essa interação com as sé
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/dengue_clima_campinas_geraldini2024.jpg}
-    \caption{Séries mensais de Campinas (SP), de 2013 a 2022, em escala logarítmica: casos de dengue (mais um) por 100 mil habitantes (painel superior), temperatura média (painel do meio) e precipitação (painel inferior). Os picos de incidência acompanham o ciclo anual da temperatura e da chuva}
+    \caption{Séries mensais de Campinas (SP), de 2013 a 2022, em escala logarítmica: casos de dengue (mais um, para permitir o logaritmo de zero) por 100~mil habitantes (painel superior), temperatura média (painel central) e precipitação (painel inferior), com o eixo horizontal em meses. Os rótulos da figura original estão em inglês. Os picos de incidência acompanham o ciclo anual da temperatura e da chuva}
     \label{fig:dengue_clima_campinas}
     \fonte{Geraldini, Johansen e Justus~\cite{geraldini2024influence}, Figura~1, publicada sob licença Creative Commons Attribution.}
 \end{figure}
@@ -63,7 +63,7 @@ O \textit{eXtreme Gradient Boosting} (XGBoost), algoritmo adotado neste trabalho
         \draw[->] (t2.south) -- (t2.south |- soma.north);
         \draw[->] (tk.south) -- (tk.south |- soma.north);
     \end{tikzpicture}
-    \caption{Estrutura esquemática do XGBoost: cada árvore é ajustada aos gradientes da função de perda deixados pelas árvores anteriores, e a previsão é a soma das saídas}
+    \caption{Esquema do XGBoost: a partir dos dados de treino, com atributos $\mathbf{x}_i$ e valor a prever $y_i$, as árvores de regressão $f_k$ são construídas em sequência, cada uma ajustada aos gradientes da função de perda deixados pelas anteriores; a previsão final $\hat{y}_i$ é a soma das saídas de todas as árvores}
     \label{fig:schematic_xgboost}
     \fonte{Adaptado de Chen e Guestrin~\cite{chen2016xgboost}.}
 \end{figure}
@@ -97,7 +97,7 @@ Os efeitos climáticos sobre a incidência não são imediatos: eles percorrem u
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{figuras/fig_defasagens_temporais.png}
-    \caption{Esquema conceitual das defasagens entre um evento climático e o aumento das notificações de dengue. As barras indicam a duração aproximada de cada etapa da cadeia de transmissão, e a curva ilustra o aumento dos casos notificados nas semanas seguintes ao evento. As setas abaixo do eixo marcam as janelas de 2 a 4 e de 4 a 8 semanas usadas nas defasagens e médias móveis dos atributos. As durações variam com a temperatura e são aproximadas}
+    \caption{Esquema conceitual das defasagens entre um evento climático (chuva intensa ou temperatura alta, na semana~0) e o aumento das notificações de dengue. O eixo horizontal indica as semanas após o evento; as barras, a duração aproximada de cada etapa da cadeia de transmissão; e a curva, sem escala vertical, o aumento ilustrativo dos casos notificados. As setas abaixo do eixo marcam as janelas de 2 a 4 e de 4 a 8~semanas usadas nas defasagens e médias móveis dos atributos. As durações variam com a temperatura e são aproximadas}
     \label{fig:defasagens_temporais}
     \fonte{Durações baseadas em~\cite{analysis_climate_factors_dengue,health_impact_dengue_precipitation_sp}.}
 \end{figure}
