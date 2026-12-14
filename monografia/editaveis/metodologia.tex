@@ -120,7 +120,7 @@ Foram construídos 266 atributos, organizados em cinco grupos:
     \item \textbf{Anomalias climáticas (24):} para cada variável, o desvio em relação à média histórica da mesma mesorregião e semana epidemiológica, em valor absoluto e padronizado pelo desvio-padrão. A climatologia foi calculada exclusivamente com os anos de treino (2001 a 2022 para as variantes~B e~C; 2019 a 2022 para a variante~A).
 \end{itemize}
 
-Os 96 atributos do SINAN da semana~$t$ foram classificados quanto à sua disponibilidade no momento da previsão. Trinta e cinco estão disponíveis na própria semana, como os dados demográficos, os sintomas iniciais e a contagem de notificações; os outros 61 dependem do encerramento da ficha de notificação, como a classificação final, o critério diagnóstico, a gravidade e o óbito, e só são conhecidos semanas depois. O modelo principal deste trabalho, chamado de \textbf{modelo realista}, exclui esses 61 atributos e inclui a contagem de notificações da semana~$t$, com 203 atributos no total. Com isso, ele parte da mesma informação que a persistência (Seção~\ref{sec:met_referencias}). O conjunto completo de 266 atributos foi mantido na comparação entre as variantes de janela e os conjuntos de atributos (Seção~\ref{sec:eng_atributos}).
+Os 96 atributos do SINAN da semana~$t$ foram classificados quanto à sua disponibilidade no momento da previsão. Trinta e cinco estão disponíveis na própria semana, como os dados demográficos, os sintomas iniciais e a contagem de notificações; os outros 61 dependem do encerramento da ficha de notificação, como a classificação final, o critério diagnóstico, a gravidade e o óbito, e só são conhecidos semanas depois. O modelo principal deste trabalho, chamado de \textbf{modelo realista}, exclui esses 61 atributos e outros 3 índices calculados a partir deles, e inclui a contagem de notificações da semana~$t$, com 203 atributos no total. Com isso, ele parte da mesma informação que a persistência (Seção~\ref{sec:met_referencias}). O conjunto completo de 266 atributos foi mantido na comparação entre as variantes de janela e os conjuntos de atributos (Seção~\ref{sec:eng_atributos}).
 
 \section{Variável Alvo e Classes de Risco}
 \label{sec:classes_risco}
@@ -201,6 +201,7 @@ O SARIMA e o SARIMAX, previstos no TCC~1, não foram avaliados. Eles são ajusta
 Para a classificação, os mesmos limiares de risco do treino foram aplicados às previsões de cada baseline.
 
 \section{Protocolo de Avaliação}
+\label{sec:met_protocolo}
 
 \subsection{Comparação no Conjunto de Teste}
 

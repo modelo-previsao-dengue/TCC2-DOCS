@@ -124,3 +124,10 @@ Os dados corrigidos estão disponíveis em:
 
 - `scripts/57_avaliacao_modelos_salvos_v4.py` precisa ser commitado no MODELO-PREVISAO para que o relatório 57 fique versionado.
 - Data de defesa e membros da banca: `informacoes.tex` linhas 18-20 (dependem do orientador).
+
+## Revisão pós-defesa (14/12/2026)
+
+| Número no texto | Fonte no MODELO-PREVISAO |
+|---|---|
+| SHAP v3 (Apêndice B.3): 0,91; 0,25; 0,19; 0,15; 0,13 | `data/model_ready_v3/30_shap_v3_report.json` (`top_10`) |
+| 61 atributos consolidados e 3 índices derivados (64), 203 no modelo realista | `data/model_ready_v4/feature_availability_audit.json` e `scripts/58_avaliacao_vazamento_temporal.py` |

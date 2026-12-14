@@ -92,7 +92,7 @@ A Tabela~\ref{tab:comparativo_detalhado_tecnologias} resume as características 
 \section{Defasagens Temporais entre Clima e Casos}
 \label{sec:defasagens}
 
-Os efeitos climáticos sobre a incidência não são imediatos: eles percorrem uma cadeia de processos biológicos que inclui o desenvolvimento do mosquito (cerca de 1 a 2 semanas), o período de incubação extrínseco no vetor (1 a 2 semanas), o período de incubação intrínseco no ser humano (4 a 7 dias) e o intervalo até a notificação~\cite{analysis_climate_factors_dengue,health_impact_dengue_precipitation_sp}. A Figura~\ref{fig:defasagens_temporais} resume essas janelas, que fundamentam a escolha das defasagens e das médias móveis utilizadas neste trabalho: uma janela de 2 a 4 semanas, associada ao desenvolvimento do vetor, e uma de 4 a 8 semanas, que acrescenta a incubação viral e a notificação.
+Os efeitos climáticos sobre a incidência não são imediatos: eles percorrem uma cadeia de processos biológicos que inclui o desenvolvimento do mosquito (cerca de 1 a 2 semanas), o período de incubação extrínseco no vetor (1 a 2 semanas), o período de incubação intrínseco no ser humano (4 a 7 dias) e o intervalo até a notificação~\cite{analysis_climate_factors_dengue,health_impact_dengue_precipitation_sp}. A Figura~\ref{fig:defasagens_temporais} resume essas janelas, que fundamentam a escolha das defasagens e das médias móveis utilizadas neste trabalho: uma janela de 2 a 4 semanas, que cobre o fim do desenvolvimento do mosquito e a incubação no vetor, e uma de 4 a 8 semanas, que alcança a incubação no ser humano, a notificação e o início do aumento dos casos.
 
 \begin{figure}[!htb]
     \centering
@@ -151,7 +151,7 @@ R^2 = 1 - \frac{\sum_i (y_i - \hat{y}_i)^2}{\sum_i (y_i - \bar{y})^2},
 \end{equation}
 calculado em duas escalas. Na \textbf{escala logarítmica} ($R^2_{\log}$, sobre $\log(1+y)$), todas as mesorregiões e semanas têm peso comparável, e a métrica reflete a capacidade de acompanhar a dinâmica relativa da série. Na \textbf{escala original} ($R^2$), os erros são medidos em número de notificações e dominados pelas semanas e regiões com mais casos, justamente as que mais importam para o planejamento dos serviços de saúde. As duas escalas podem ordenar os modelos de forma diferente, e ambas são reportadas.
 
-Para a classificação do nível de risco, foram utilizados o F1 por classe, o F1 macro (média simples entre as classes, que não favorece a classe majoritária) e a área sob a curva ROC (AUC) na estratégia um-contra-todos. A significância das diferenças entre modelos foi avaliada por teste $t$ pareado sobre os erros quadráticos por observação.
+Para a classificação do nível de risco, foram utilizados o F1 por classe, o F1 macro (média simples entre as classes, que não favorece a classe majoritária) e a área sob a curva ROC (AUC) na estratégia um-contra-todos. A significância das diferenças entre modelos foi avaliada pelo teste de Diebold-Mariano e por bootstrap em blocos, que levam em conta a correlação entre as observações (Seção~\ref{sec:met_protocolo}); o teste~t pareado sobre os erros quadráticos aparece apenas em resultados da pipeline anterior (Apêndice~\ref{ap:comparacao_v3}).
 
 \section{Interpretabilidade com Valores SHAP}
 

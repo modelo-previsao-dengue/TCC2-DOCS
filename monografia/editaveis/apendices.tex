@@ -46,13 +46,13 @@ A série de modelagem foi construída pelos passos a seguir.
 \section{Métricas de Pico e de Estabilidade Distribucional}
 \label{ap:metricas}
 
-\paragraph{Erro na semana do pico.} Para cada mesorregião $m$ e temporada $s$ (ano epidemiológico) com ao menos uma semana no nível de risco mais alto, sejam $y_{m,s}(w)$ e $\hat{y}_{m,s}(w)$ as notificações observadas e previstas na semana $w$. O erro na semana do pico é
+\paragraph*{Erro na semana do pico.} Para cada mesorregião $m$ e temporada $s$ (ano epidemiológico) com ao menos uma semana no nível de risco mais alto, sejam $y_{m,s}(w)$ e $\hat{y}_{m,s}(w)$ as notificações observadas e previstas na semana $w$. O erro na semana do pico é
 \begin{equation}
 e_{m,s} = \mathop{\mathrm{arg\,max}}_{w} \hat{y}_{m,s}(w) - \mathop{\mathrm{arg\,max}}_{w} y_{m,s}(w),
 \end{equation}
 em semanas. Valores positivos indicam pico previsto depois do observado. São reportados a proporção de temporadas com $|e_{m,s}| \leq 2$, a mediana de $|e_{m,s}|$ e a média de $e_{m,s}$.
 
-\paragraph{\textit{Population Stability Index} (PSI).} Para cada atributo, a distribuição do conjunto de teste é tomada como referência e dividida em $k=10$ faixas pelos seus decis (faixas com limites repetidos são unidas; se restarem menos de duas faixas, o PSI é zero). Em seguida, conta-se quantos valores de cada ano de treino caem em cada faixa. Com $n_i$ e $N$ o número de valores na faixa~$i$ e o total, as proporções são suavizadas por
+\paragraph*{\textit{Population Stability Index} (PSI).} Para cada atributo, a distribuição do conjunto de teste é tomada como referência e dividida em $k=10$ faixas pelos seus decis (faixas com limites repetidos são unidas; se restarem menos de duas faixas, o PSI é zero). Em seguida, conta-se quantos valores de cada ano de treino caem em cada faixa. Com $n_i$ e $N$ o número de valores na faixa~$i$ e o total, as proporções são suavizadas por
 \begin{equation}
 p_i = \frac{n_i + 1}{N + k},
 \end{equation}
@@ -159,7 +159,7 @@ O experimento complementar chegou ao mesmo resultado com uma definição de surt
 
 \section{Interpretação do Modelo --- SHAP (v3)}
 
-A análise SHAP da variante com clima enriquecido na v3 (Figura~\ref{fig:shap_v3}) mostra que a previsão é dominada pela própria série epidemiológica: as notificações da semana anterior respondem sozinhas por uma contribuição média (1,15) mais de quatro vezes maior que a segunda variável, a codificação cíclica da semana ($\cos$: 0,26). A diferença de notificações entre semanas ($0{,}17$), a contagem de confirmados/prováveis ($0{,}12$) e a média móvel de 2 a 4~semanas ($0{,}10$) completam as cinco mais importantes. Nenhuma variável climática aparece entre as dez mais importantes; a primeira é a temperatura mínima da semana, na 20.ª posição.
+A análise SHAP da variante com clima enriquecido na v3 (Figura~\ref{fig:shap_v3}) mostra que a previsão é dominada pela própria série epidemiológica: as notificações da semana anterior respondem sozinhas por uma contribuição média (0,91) mais de três vezes e meia maior que a segunda variável, a contagem de confirmados/prováveis (0,25). A codificação cíclica da semana (cos: 0,19), as notificações de duas semanas antes (0,15) e a diferença de notificações entre semanas (0,13) completam as cinco mais importantes. Nenhuma variável climática aparece entre as dez mais importantes; a primeira é a temperatura mínima da semana, na 20.ª posição.
 
 \begin{figure}[htb]
     \centering
@@ -213,7 +213,7 @@ Atraso de 8 semanas & 0,865 & 0,869 & +0,004 & $<0{,}001$ \\ \hline
 Só clima & $-$0,011 & 0,390 & +0,401 & $<0{,}001$ \\ \hline
 \end{tabular}
 \fonte{Dados do SINAN (DATASUS) e do INMET, 2000--2026.}
-\nota{Pipeline v3 (janela curta, 2019--2022).}
+\nota{Pipeline v3 (janela curta, 2019--2022). Os valores de $p$ são do teste~$t$ pareado sobre os erros quadráticos.}
 \end{table}
 
 \begin{figure}[htb]
